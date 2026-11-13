@@ -1,0 +1,239 @@
+/* =========================================================
+   Déclic — feuille de style
+   Semaine 9 : variables CSS, Flexbox et CSS Grid.
+   Palette et tailles reprises de design/iteration.md (v2 Atelier).
+   Aucun framework : pas de Bootstrap, pas de Sass.
+   ========================================================= */
+
+/* ---------- 1. Les variables ---------- */
+:root {
+  /* Couleurs — une couleur, un sens (voir brief.md point 9) */
+  --fond:      #FFFFFF;
+  --fond-doux: #F5F6F8;
+  --bord:      #E2E5E9;
+  --encre:     #17191C;   /* texte principal + action principale */
+  --gris:      #5F6670;   /* texte secondaire */
+  --rouge:     #B3261E;   /* UNIQUEMENT le retard */
+  --jauge:     #3A4049;   /* progression normale */
+  --laiton:    #8A6514;   /* filet décoratif, jamais porteur de sens */
+
+  /* Espacements */
+  --pad:       20px;
+  --gap:       15px;
+  --rayon:     9px;
+
+  /* Typographie */
+  --police: "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  /* Taille minimale d'une cible tactile (corrigé après la passe
+     d'accessibilité : les pastilles faisaient 35 px) */
+  --cible: 44px;
+}
+
+/* ---------- 2. Base ---------- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--police);
+  background: var(--fond-doux);
+  color: var(--encre);
+  line-height: 1.45;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+/* L'écran : colonne verticale en Flexbox, bornée à la largeur mobile */
+.ecran {
+  width: 100%;
+  max-width: 430px;
+  background: var(--fond);
+  padding: 22px var(--pad) 96px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  position: relative;
+}
+
+/* L'attribut hidden doit gagner contre un display: flex ou grid :
+   sans cette règle, un élément en display:flex reste visible même
+   avec hidden. C'est le cas des squelettes de chargement. */
+[hidden] { display: none !important; }
+
+/* Masqué à l'écran, lu par les lecteurs d'écran */
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* Focus visible partout — jamais outline: none */
+:focus-visible {
+  outline: 3px solid var(--encre);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ---------- 3. En-tête ---------- */
+.entete__haut {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.marque { font-size: 21px; font-weight: 700; letter-spacing: -.6px; }
+.jour   { font-size: 10.5px; font-weight: 700; letter-spacing: 1.4px; color: var(--gris); }
+.filet  { width: 34px; height: 2px; background: var(--laiton); margin-top: 4px; }
+
+/* ---------- 4. Bloc d'alerte ---------- */
+.alerte {
+  display: flex;
+  gap: 13px;
+  align-items: flex-start;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--bord);
+}
+.alerte__chiffre {
+  font-size: 46px; font-weight: 800; line-height: .82;
+  letter-spacing: -3px; color: var(--rouge);
+  font-variant-numeric: tabular-nums;
+}
+.alerte__texte { padding-top: 3px; }
+.alerte__texte b    { display: block; font-size: 14.5px; letter-spacing: -.2px; }
+.alerte__texte span { display: block; font-size: 12.5px; color: var(--gris); margin-top: 2px; }
+
+/* Quand il n'y a aucun retard, le chiffre n'est plus une alerte */
+.alerte.calme .alerte__chiffre { color: var(--jauge); }
+
+/* ---------- 5. Recherche et filtres ---------- */
+.outils { display: flex; flex-direction: column; gap: 11px; }
+
+.rech input {
+  width: 100%;
+  font: inherit; font-size: 13.5px;
+  padding: 12px 13px;
+  min-height: var(--cible);
+  background: var(--fond-doux);
+  border: 1px solid var(--bord);
+  border-radius: var(--rayon);
+  color: var(--encre);
+}
+.rech input::placeholder { color: var(--gris); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 7px; }
+
+.chip {
+  font: inherit; font-size: 12px; font-weight: 600;
+  padding: 0 14px;
+  min-height: var(--cible);      /* 44 px : corrigé après la passe d'accessibilité */
+  background: var(--fond);
+  color: var(--gris);
+  border: 1px solid var(--bord);
+  border-radius: 7px;
+  cursor: pointer;
+}
+.chip:hover { background: var(--fond-doux); }
+.chip[aria-pressed="true"] {
+  background: var(--encre);
+  color: #fff;
+  border-color: var(--encre);
+}
+
+/* ---------- 6. La liste ---------- */
+.liste { list-style: none; }
+
+.fiche {
+  position: relative;
+  padding: 15px 0 15px 16px;
+  border-bottom: 1px solid var(--bord);
+  /* CSS Grid : deux colonnes, le titre à gauche, le signal à droite */
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 3px 8px;
+}
+
+/* Le point de retard : 8 px (il faisait 5 px dans la v1) */
+.fiche.retard::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 19px;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--rouge);
+}
+
+.fiche__client { font-size: 15.5px; font-weight: 600; letter-spacing: -.2px; }
+.fiche__signal { font-size: 11px; font-weight: 700; color: var(--rouge); white-space: nowrap; }
+.fiche__meta   { grid-column: 1 / -1; font-size: 12px; color: var(--gris); }
+
+/* La ligne du bas : libellé, jauge, compteur — Flexbox */
+.fiche__bas {
+  grid-column: 1 / -1;
+  display: flex; align-items: center; gap: 9px;
+  margin-top: 7px;
+}
+.fiche__etape { font-size: 11px; font-weight: 600; color: var(--gris); white-space: nowrap; }
+.fiche__cpt   { font-size: 12px; color: var(--gris); white-space: nowrap;
+                font-variant-numeric: tabular-nums; }  /* 12 px, corrigé */
+
+.jauge {
+  flex: 1;
+  height: 4px; border-radius: 2px;
+  background: var(--bord);
+  overflow: hidden;
+}
+.jauge__plein { display: block; height: 100%; border-radius: 2px; background: var(--jauge); }
+.fiche.retard .jauge__plein { background: var(--rouge); }
+
+/* ---------- 7. États : chargement, vide, erreur ---------- */
+.squelettes { display: flex; flex-direction: column; gap: 22px; padding-top: 8px; }
+.squelette {
+  height: 58px; border-radius: 6px;
+  background: linear-gradient(90deg, var(--fond-doux) 25%, #ECEEF1 50%, var(--fond-doux) 75%);
+  background-size: 400% 100%;
+  animation: glisse 1.4s infinite;
+}
+@keyframes glisse { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+
+.message { text-align: center; padding: 40px 10px; }
+.message__titre  { font-size: 14.5px; font-weight: 600; margin-bottom: 6px; }
+.message__detail { font-size: 12.5px; color: var(--gris); margin-bottom: 16px; }
+
+.bouton-secondaire {
+  font: inherit; font-size: 13px; font-weight: 600;
+  padding: 0 18px; min-height: var(--cible);
+  background: var(--fond);
+  border: 1px solid var(--bord);
+  border-radius: var(--rayon);
+  color: var(--encre);
+  cursor: pointer;
+}
+.bouton-secondaire:hover { background: var(--fond-doux); }
+
+/* ---------- 8. Bouton flottant ---------- */
+.fab {
+  /* Fixé en bas, mais aligné sur le bord droit de la colonne et non
+     sur celui de la fenêtre : max() garde 20 px de marge sur mobile. */
+  position: fixed;
+  bottom: 24px;
+  right: max(20px, calc(50% - 215px + 20px));
+  font: inherit; font-size: 14.5px; font-weight: 600;
+  height: 50px; padding: 0 21px;
+  display: flex; align-items: center; gap: 8px;
+  background: var(--encre); color: #fff;
+  border: none; border-radius: 25px;
+  cursor: pointer;
+  box-shadow: 0 5px 16px rgba(23, 25, 28, .28);
+}
+.fab span { font-size: 19px; font-weight: 400; }
+
+/* ---------- 9. Écrans plus larges ---------- */
+@media (min-width: 560px) {
+  .ecran { max-width: 620px; padding-left: 32px; padding-right: 32px; }
+  .chips { gap: 9px; }
+  .fab   { right: max(32px, calc(50% - 310px + 32px)); }
+}
+
+/* ---------- 10. Mouvement réduit ---------- */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

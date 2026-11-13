@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Déclic — mes shootings</title>
+  <meta name="description" content="Suivre chaque shooting photo de la demande du client jusqu'au paiement.">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+
+  <div class="ecran">
+
+    <header class="entete">
+      <div class="entete__haut">
+        <h1 class="marque">Déclic</h1>
+        <p class="jour" id="jour"></p>
+      </div>
+      <div class="filet" aria-hidden="true"></div>
+    </header>
+
+    <!-- Compteur de retard : annoncé au lecteur d'écran quand il change -->
+    <section class="alerte" id="alerte" aria-live="polite">
+      <p class="alerte__chiffre" id="alerteChiffre">—</p>
+      <div class="alerte__texte">
+        <b id="alerteTitre">chargement…</b>
+        <span id="alerteDetail"></span>
+      </div>
+    </section>
+
+    <div class="outils">
+      <label class="rech">
+        <span class="sr-only">Rechercher un client</span>
+        <input type="search" id="recherche" placeholder="Rechercher un client…" autocomplete="off">
+      </label>
+
+      <div class="chips" role="group" aria-label="Filtrer par étape">
+        <button type="button" class="chip" data-etape="tous" aria-pressed="true">Tous</button>
+        <button type="button" class="chip" data-etape="devis" aria-pressed="false">Devis</button>
+        <button type="button" class="chip" data-etape="tri" aria-pressed="false">Tri</button>
+        <button type="button" class="chip" data-etape="livre" aria-pressed="false">Livré</button>
+      </div>
+    </div>
+
+    <main class="zone" id="zone">
+      <!-- État de chargement : trois squelettes, pas un spinner seul -->
+      <div class="squelettes" id="squelettes">
+        <div class="squelette"></div>
+        <div class="squelette"></div>
+        <div class="squelette"></div>
+      </div>
+
+      <ul class="liste" id="liste" hidden></ul>
+
+      <!-- État vide -->
+      <div class="message" id="vide" hidden>
+        <p class="message__titre" id="videTitre">Aucun shooting ne correspond.</p>
+        <button type="button" class="bouton-secondaire" id="videReset">Tout afficher</button>
+      </div>
+
+      <!-- État d'erreur -->
+      <div class="message" id="erreur" hidden>
+        <p class="message__titre">Impossible de charger les shootings.</p>
+        <p class="message__detail" id="erreurDetail"></p>
+        <button type="button" class="bouton-secondaire" id="erreurReessayer">Réessayer</button>
+      </div>
+    </main>
+
+    <button type="button" class="fab" id="ajouter">
+      <span aria-hidden="true">+</span> Shooting
+    </button>
+
+  </div>
+
+</body>
+</html>
