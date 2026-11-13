@@ -8,7 +8,7 @@ subie.
 |---|---|---|
 | **v1** | Choix entre les trois propositions | ✅ [critique.md](critique.md) |
 | **v2** | Les 5 corrections décidées dans la critique | ✅ ci-dessous |
-| **v3** | Les tests utilisateurs | ⏳ en attente — voir [tests.md](tests.md) |
+| **v3** | Les tests utilisateurs | ⏳ en attente — voir [tests-utilisateurs.md](tests-utilisateurs.md) |
 
 ---
 
@@ -66,7 +66,7 @@ du texte. Le détail est dans [accessibilite.md](accessibilite.md).
 
 ## Itération 2 : v2 → v3 *(en attente des tests)*
 
-Le protocole est prêt dans [tests.md](tests.md). Tant que les passations ne sont pas faites, cette
+Le protocole est prêt dans [tests-utilisateurs.md](tests-utilisateurs.md). Tant que les passations ne sont pas faites, cette
 section reste vide — **je ne vais pas inventer des résultats pour avoir l'air d'avoir itéré.**
 
 Ce que j'attends des tests, et qui décidera de la v3 :

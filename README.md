@@ -61,7 +61,9 @@ qu'aucune commande ne reste oubliée sur une carte mémoire.
 | [`design/accessibilite.md`](design/accessibilite.md) | s8 | Passe d'accessibilité, contrastes et cibles mesurés |
 | [`design/iteration.md`](design/iteration.md) | s8 | Ce qui a changé après le choix, et pourquoi |
 | [`design/iteration/`](design/iteration) | s8 | La v2 et la planche avant/après |
-| [`design/tests.md`](design/tests.md) | s8 | Protocole de tests utilisateurs et résultats |
+| [`design/tests-utilisateurs.md`](design/tests-utilisateurs.md) | s8 | Protocole de tests utilisateurs et résultats |
+| [`shootings.json`](shootings.json) | s10 | Les 32 fiches de shootings, montants en centimes |
+| [`app/`](app) | s9–s11 | L'application : page d'accueil, CSS (flex, grid, variables) et `fetch()` |
 
 ## Journal IA
 
