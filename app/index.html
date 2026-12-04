@@ -20,27 +20,63 @@
       <div class="filet" aria-hidden="true"></div>
     </header>
 
-    <!-- Compteur de retard : annoncé au lecteur d'écran quand il change -->
+    <!-- Compteur de retard : annoncé au lecteur d'écran quand il change.
+         Semaine 12 : devenu cliquable, il filtre la liste sur les retards. -->
     <section class="alerte" id="alerte" aria-live="polite">
-      <p class="alerte__chiffre" id="alerteChiffre">—</p>
-      <div class="alerte__texte">
-        <b id="alerteTitre">chargement…</b>
-        <span id="alerteDetail"></span>
-      </div>
+      <button type="button" class="alerte__bouton" id="alerteBouton">
+        <span class="alerte__chiffre" id="alerteChiffre">—</span>
+        <span class="alerte__texte">
+          <b id="alerteTitre">chargement…</b>
+          <span id="alerteDetail"></span>
+        </span>
+      </button>
     </section>
 
-    <div class="outils">
+    <!-- Semaine 12 : un vrai formulaire. Il ne s'envoie jamais —
+         chaque champ réagit à la frappe ou au changement. -->
+    <form class="outils" id="outils" role="search">
+
       <label class="rech">
-        <span class="sr-only">Rechercher un client</span>
-        <input type="search" id="recherche" placeholder="Rechercher un client…" autocomplete="off">
+        <span class="sr-only">Rechercher un client ou un lieu</span>
+        <input type="search" id="recherche" placeholder="Rechercher un client, un lieu…" autocomplete="off">
       </label>
 
-      <div class="chips" role="group" aria-label="Filtrer par étape">
-        <button type="button" class="chip" data-etape="tous" aria-pressed="true">Tous</button>
-        <button type="button" class="chip" data-etape="devis" aria-pressed="false">Devis</button>
-        <button type="button" class="chip" data-etape="tri" aria-pressed="false">Tri</button>
-        <button type="button" class="chip" data-etape="livre" aria-pressed="false">Livré</button>
+      <div class="chips" role="group" aria-label="Filtrer par état">
+        <button type="button" class="chip" data-vue="tous" aria-pressed="true">Tous</button>
+        <button type="button" class="chip" data-vue="retard" aria-pressed="false">En retard</button>
       </div>
+
+      <div class="filtres">
+        <p class="champ">
+          <label class="champ__nom" for="etape">Étape</label>
+          <select class="select" id="etape">
+            <option value="toutes">Toutes</option>
+            <option value="demande">Demande</option>
+            <option value="devis">Devis envoyé</option>
+            <option value="confirme">Confirmé</option>
+            <option value="photographie">Photographié</option>
+            <option value="tri">Tri &amp; retouche</option>
+            <option value="livre">Livré</option>
+            <option value="paye">Payé</option>
+          </select>
+        </p>
+        <p class="champ">
+          <label class="champ__nom" for="tri">Trier par</label>
+          <select class="select" id="tri">
+            <option value="urgence">Urgence</option>
+            <option value="livraison">Livraison la plus proche</option>
+            <option value="prix">Prix décroissant</option>
+            <option value="client">Client A → Z</option>
+          </select>
+        </p>
+      </div>
+
+    </form>
+
+    <!-- Le résultat du filtrage, annoncé au lecteur d'écran -->
+    <div class="resume">
+      <p class="resume__texte" id="resume" aria-live="polite" role="status"></p>
+      <button type="button" class="resume__reset" id="reset" hidden>Réinitialiser</button>
     </div>
 
     <main class="zone" id="zone">

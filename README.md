@@ -63,7 +63,7 @@ qu'aucune commande ne reste oubliée sur une carte mémoire.
 | [`design/iteration/`](design/iteration) | s8 | La v2 et la planche avant/après |
 | [`design/tests-utilisateurs.md`](design/tests-utilisateurs.md) | s8 | Protocole de tests utilisateurs et résultats |
 | [`shootings.json`](shootings.json) | s10 | Les 32 fiches de shootings, montants en centimes |
-| [`app/`](app) | s9–s11 | L'application : page d'accueil, CSS (flex, grid, variables) et `fetch()` |
+| [`app/`](app) | s9–s12 | L'application : page d'accueil, CSS (flex, grid, variables), `fetch()` et filtrage dynamique |
 
 ## Journal IA
 

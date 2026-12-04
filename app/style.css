@@ -86,25 +86,42 @@ body {
 
 /* ---------- 4. Bloc d'alerte ---------- */
 .alerte {
-  display: flex;
-  gap: 13px;
-  align-items: flex-start;
   padding-bottom: 16px;
   border-bottom: 1px solid var(--bord);
 }
+
+/* Semaine 12 : le bloc devient un bouton (raccourci vers les retards).
+   On repart de zéro sur les styles par défaut du bouton.          */
+.alerte__bouton {
+  width: 100%;
+  display: flex;
+  gap: 13px;
+  align-items: flex-start;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+/* Aucun retard : il n'y a rien à filtrer, ce n'est plus une action */
+.alerte__bouton:disabled { cursor: default; }
+
 .alerte__chiffre {
+  display: block;
   font-size: 46px; font-weight: 800; line-height: .82;
   letter-spacing: -3px; color: var(--rouge);
   font-variant-numeric: tabular-nums;
 }
-.alerte__texte { padding-top: 3px; }
+.alerte__texte { display: block; padding-top: 3px; }
 .alerte__texte b    { display: block; font-size: 14.5px; letter-spacing: -.2px; }
 .alerte__texte span { display: block; font-size: 12.5px; color: var(--gris); margin-top: 2px; }
 
 /* Quand il n'y a aucun retard, le chiffre n'est plus une alerte */
 .alerte.calme .alerte__chiffre { color: var(--jauge); }
 
-/* ---------- 5. Recherche et filtres ---------- */
+/* ---------- 5. Recherche, filtres et tri ---------- */
 .outils { display: flex; flex-direction: column; gap: 11px; }
 
 .rech input {
@@ -136,6 +153,76 @@ body {
   background: var(--encre);
   color: #fff;
   border-color: var(--encre);
+}
+
+/* Les deux listes déroulantes, côte à côte — CSS Grid, deux colonnes
+   égales, pour qu'elles ne se décalent pas quand les libellés
+   changent de longueur.                                           */
+.filtres {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+
+.champ { display: flex; flex-direction: column; gap: 4px; }
+
+/* Même style que la date de l'en-tête : petite capitale grise */
+.champ__nom {
+  font-size: 10.5px; font-weight: 700;
+  letter-spacing: 1.2px; text-transform: uppercase;
+  color: var(--gris);
+}
+
+.select {
+  width: 100%;
+  font: inherit; font-size: 13px;
+  min-height: var(--cible);
+  padding: 0 32px 0 12px;
+  background: var(--fond-doux);
+  border: 1px solid var(--bord);
+  border-radius: var(--rayon);
+  color: var(--encre);
+  cursor: pointer;
+  /* La flèche est dessinée ici, pour qu'elle soit identique partout */
+  appearance: none;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--gris) 50%),
+    linear-gradient(135deg, var(--gris) 50%, transparent 50%);
+  background-position:
+    calc(100% - 17px) calc(50% + 1px),
+    calc(100% - 12px) calc(50% + 1px);
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+}
+
+/* ---------- 5b. Le résumé du filtrage ---------- */
+.resume {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--gap);
+  min-height: var(--cible);
+  border-bottom: 1px solid var(--bord);
+}
+
+.resume__texte {
+  font-size: 11.5px; font-weight: 600;
+  letter-spacing: .3px; text-transform: uppercase;
+  color: var(--gris);
+  font-variant-numeric: tabular-nums;
+}
+
+.resume__reset {
+  font: inherit; font-size: 12px; font-weight: 600;
+  min-height: var(--cible);      /* cible tactile, même si le texte est petit */
+  padding: 0 4px;
+  background: none;
+  border: 0;
+  color: var(--encre);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  white-space: nowrap;
 }
 
 /* ---------- 6. La liste ---------- */

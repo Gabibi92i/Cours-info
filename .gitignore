@@ -5,3 +5,6 @@
 design/propositions/*.html
 design/wireframes/*.html
 design/iteration/*.html
+
+# Outils de travail locaux, pas un rendu
+.claude/
