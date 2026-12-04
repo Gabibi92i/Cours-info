@@ -64,7 +64,7 @@ Une seule entité : le **shooting**. Le client n'est pas une fiche séparée, c'
 Une fiche est **en retard** si `livraisonPromise` est dépassée et que `etape` n'est ni `livre` ni
 `paye`. C'est la seule règle métier de l'application.
 
-**Volume :** 32 fiches inventées dans `data/shootings.json`, chargées avec `fetch`.
+**Volume :** 32 fiches inventées dans `shootings.json`, chargées avec `fetch`.
 
 ## 6. Les écrans
 
@@ -94,7 +94,7 @@ dans sa messagerie. Le besoin est couvert sans service externe ni clé d'API.
 
 | Exigence | Comment je la remplis dans Déclic |
 |---|---|
-| JSON personnel ≥ 30 entrées, chargé avec `fetch` | `data/shootings.json`, 32 fiches de shootings |
+| JSON personnel ≥ 30 entrées, chargé avec `fetch` | `shootings.json`, 32 fiches de shootings |
 | Recherche ou filtre | Recherche par client **et** filtre par étape |
 | Formulaire validé, messages soignés (pas d'`alert`) | Message d'erreur affiché sous chaque champ fautif |
 | ≥ 3 micro-interactions | Carte qui s'enfonce au toucher · frise qui avance · bandeau « Annuler » · surbrillance de la nouvelle fiche · confirmation « Message copié » |
